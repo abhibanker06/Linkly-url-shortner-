@@ -26,7 +26,7 @@ const Login = () => {
         password: ""
       })
 
-      navigate("/");
+      navigate("/dashboard");
     }
     catch(error){
       console.error("Error logging in:", error.response?.data?.message || error.message);

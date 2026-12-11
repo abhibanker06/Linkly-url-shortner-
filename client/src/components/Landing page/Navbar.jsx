@@ -1,7 +1,7 @@
 import {useContext,useState} from 'react'
 import { Link,useNavigate } from 'react-router-dom';
 import axios from 'axios';
-import AuthContext from '../context/AuthContext';
+import AuthContext from '../../context/AuthContext';
 
 const Navbar = () => {
   const {user,setUser} = useContext(AuthContext);
@@ -32,7 +32,11 @@ const Navbar = () => {
         aria-label="Main navigation"
         className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-8"
       >
-        <Link to="/" className="flex items-center gap-2.5" aria-label="Linkly home">
+        <Link
+          to={user ? "/dashboard" : "/"}
+          className="flex items-center gap-2.5"
+          aria-label={user ? "Linkly dashboard" : "Linkly home"}
+        >
           <span className="grid h-9 w-9 place-items-center rounded-lg bg-lime-400 text-slate-950">
             <svg
               aria-hidden="true"
@@ -51,17 +55,19 @@ const Navbar = () => {
           <span className="text-xl font-bold tracking-tight text-slate-950">linkly</span>
         </Link>
 
-        <div className="hidden items-center gap-8 sm:flex">
-          <a href="#features" className="text-sm font-medium text-slate-600 transition hover:text-slate-950">
-            Features
-          </a>
-          <a href="#how-it-works" className="text-sm font-medium text-slate-600 transition hover:text-slate-950">
-            How it works
-          </a>
-          <a href="#about" className="text-sm font-medium text-slate-600 transition hover:text-slate-950">
-            About
-          </a>
-        </div>
+        {!user && (
+          <div className="hidden items-center gap-8 sm:flex">
+            <a href="#features" className="text-sm font-medium text-slate-600 transition hover:text-slate-950">
+              Features
+            </a>
+            <a href="#how-it-works" className="text-sm font-medium text-slate-600 transition hover:text-slate-950">
+              How it works
+            </a>
+            <a href="#about" className="text-sm font-medium text-slate-600 transition hover:text-slate-950">
+              About
+            </a>
+          </div>
+        )}
 
         {user ? (
           <div className="flex items-center gap-5">
@@ -115,23 +121,23 @@ const Navbar = () => {
               </>
                 )}
             </Link>
-          </div>) :
+          </div>
+        ) : (
           <div className="flex items-center gap-3">
-          <Link
-            to="/login"
-            className="rounded-md px-3 py-2 text-sm font-semibold text-slate-700 transition hover:text-slate-950"
-          >
-            Log in
-          </Link>
-          <Link
-            to="/signup"
-            className="rounded-md bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-500"
-          >
-            Get started
-          </Link>
-        </div>
-        }
-        
+            <Link
+              to="/login"
+              className="rounded-md px-3 py-2 text-sm font-semibold text-slate-700 transition hover:text-slate-950"
+            >
+              Log in
+            </Link>
+            <Link
+              to="/signup"
+              className="rounded-md bg-slate-950 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-slate-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lime-500"
+            >
+              Get started
+            </Link>
+          </div>
+        )}
       </nav>
     </header>
   )

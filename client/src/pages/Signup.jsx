@@ -28,7 +28,7 @@ const Signup = () => {
           password:""
         })
 
-        navigate("/");
+        navigate("/dashboard");
       }catch(error){
         console.error("Error signing up:", error.response?.data?.message || error.message);
       }finally{

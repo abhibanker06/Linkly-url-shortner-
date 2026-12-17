@@ -1,11 +1,28 @@
 import {useState} from 'react';
+import axios from 'axios';
 
 
 const Home = () => {
     const [longUrl, setLongUrl] = useState('')
+    const [shortUrl, setShortUrl] = useState('');
+    const [loading, setLoading] = useState(false);  
 
-    const handleSubmit = (event) => {
-    event.preventDefault()
+    const handleSubmit = async (e) => {
+    e.preventDefault()
+    setLoading(true);
+
+    try{
+        const res = await axios.post(`${import.meta.env.VITE_API}/shortUrl/create`, {url: longUrl },{ withCredentials: true });
+       
+        setShortUrl(res.data.shortUrl);
+
+        setLongUrl('');
+
+    }catch(error){
+        console.error("Error creating short URL:", error.response?.data?.message || error.message);
+    }finally{
+        setLoading(false);
+    }
   }
 
 
@@ -48,16 +65,37 @@ const Home = () => {
                 id="long-url"
                 type="url"
                 value={longUrl}
-                onChange={(event) => setLongUrl(event.target.value)}
+                onChange={(e) => setLongUrl(e.target.value)}
                 required
                 placeholder="https://example.com/your-long-url"
                 className="min-w-0 flex-1 rounded-lg border border-slate-300 px-4 py-3 text-sm outline-none transition placeholder:text-slate-400 focus:border-lime-500 focus:ring-2 focus:ring-lime-500/20"
                 />
                 <button
                 type="submit"
-                className="rounded-lg bg-lime-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-300"
+                disabled={loading}
+                className="w-30 flex items-center justify-center rounded-lg bg-lime-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-lime-300 disabled:cursor-not-allowed disabled:opacity-70"
                 >
-                Create link
+                    {loading ? (
+                        <svg
+                    className="h-4 w-4 animate-spin"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"
+                    />
+                  </svg>
+                    ): "Create link" }
                 </button>
             </div>
             </form>

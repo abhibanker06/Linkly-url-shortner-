@@ -19,7 +19,8 @@ export const generateShortUrl= async(req,res)=>{
 
         res.status(200).json({
             message:"Short URL generated successfully",
-            shortUrl:newUrl
+            newUrl,
+            shortUrl:newUrl.shortUrl
         });
     }catch(error){
         res.status(500).json({message:error.message});

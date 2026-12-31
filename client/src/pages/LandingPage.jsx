@@ -1,5 +1,5 @@
 import React from 'react'
-import Navbar from '../components/Landing page/Navbar'
+import Navbar from '../components/Navbar'
 
 const LandingPage = () => {
   return (
